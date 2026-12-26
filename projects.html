@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DEV SHOW | Projects</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #050b1e;
+            color: white;
+        }
+        /* HEADER */
+
+header {
+    text-align: center;
+    padding: 25px;
+    color: #00d4ff;
+    font-size: 20px;
+}
+
+/* MAIN SECTION */
+
+main {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+main h1 {
+    font-size: 45px;
+    color: #00d4ff;
+    text-shadow: 0 0 20px #007bff;
+}
+
+main p {
+    color: #c5d5e8;
+    font-size: 18px;
+}
+
+/* SEARCH BAR */
+
+.search-box {
+    margin: 40px auto;
+}
+
+.search-box input {
+    width: 50%;
+    padding: 16px;
+
+    border-radius: 30px;
+
+    border: 1px solid #00d4ff;
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: #aaa;
+}
+
+/* CATEGORY BUTTONS */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.categories button {
+    padding: 12px 25px;
+
+    border-radius: 25px;
+
+    border: 1px solid #00d4ff;
+
+    background: rgba(0,150,255,0.1);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.categories button:hover {
+    background: #008cff;
+
+    box-shadow: 0 0 15px #00d4ff;
+}
+/* PROJECT CONTAINER */
+
+.project-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+    max-width: 1100px;
+
+    margin: 60px auto;
+
+    padding: 20px;
+}
+
+
+/* PROJECT CARD */
+
+.project-card {
+
+    padding: 25px;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(0,200,255,0.3);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.4s ease;
+
+}
+
+
+/* CARD HOVER */
+
+.project-card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: #00eaff;
+
+    box-shadow: 0 0 25px rgba(0,200,255,0.3);
+
+}
+
+
+/* PROJECT ICON */
+
+.project-image {
+
+    font-size: 45px;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* PROJECT HEADING */
+
+.project-card h2 {
+
+    color: #00d4ff;
+
+    font-size: 23px;
+
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.project-card p {
+
+    color: #d0dcec;
+
+    line-height: 1.6;
+
+}
+
+
+/* TECHNOLOGY TAGS */
+
+.project-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 20px 0;
+
+}
+
+.project-tags span {
+
+    padding: 7px 12px;
+
+    background: rgba(0,200,255,0.15);
+
+    border-radius: 20px;
+
+    color: #00eaff;
+
+    font-size: 12px;
+
+}
+
+
+/* DEVELOPER NAME */
+
+.project-card h4 {
+
+    color: white;
+
+}
+
+
+/* PROJECT BUTTONS */
+
+.project-links {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+}
+
+.github, .demo {
+
+    padding: 10px 15px;
+
+    border-radius: 20px;
+
+    text-decoration: none;
+
+    color: white;
+
+    background: #087bdb;
+
+    font-size: 13px;
+
+}
+
+.demo {
+
+    background: transparent;
+
+    border: 1px solid #00d4ff;
+
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .project-container {
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ACTIVE FILTER BUTTON */
+
+.filter-btn.active {
+    background: linear-gradient(45deg, #007bff, #00d4ff);
+
+    color: white;
+
+    box-shadow: 0 0 15px #008cff;
+}
+
+/* NO RESULTS MESSAGE */
+
+#noResults {
+    display: none;
+
+    text-align: center;
+
+    color: #00d4ff;
+
+    font-size: 20px;
+
+    margin: 40px;
+}
+.submit-project-btn {
+    display: block;
+    margin: 25px auto;
+    padding: 14px 28px;
+    background: linear-gradient(45deg, #007bff, #00d4ff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-project-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00d4ff;
+}
+.project-form {
+    display: none;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid #00d4ff;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.project-form h2 {
+    color: #00d4ff;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.project-form input,
+.project-form textarea,
+.project-form select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    background: #101b35;
+    color: white;
+    border: 1px solid #00d4ff;
+    border-radius: 8px;
+}
+
+.project-form textarea {
+    min-height: 100px;
+}
+
+.project-form button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #007bff, #00d4ff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.project-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.project-card a {
+    display: inline-block;
+    margin: 8px 5px;
+    padding: 9px 15px;
+    background: linear-gradient(45deg, #007bff, #00d4ff);
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.project-card a:hover {
+    box-shadow: 0 0 12px #00d4ff;
+}
+.delete-project-btn {
+    background: #ff3333;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 8px;
+}
+
+.delete-project-btn:hover {
+    background: #cc0000;
+    box-shadow: 0 0 12px red;
+}
+.edit-project-btn {
+    background: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 8px;
+}
+
+.edit-project-btn:hover {
+    background: #0056b3;
+    box-shadow: 0 0 12px #00d4ff;
+}
+.details-btn {
+    background: linear-gradient(45deg, #00d4ff, #007bff);
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 8px;
+}
+.details-btn:hover {
+    background: linear-gradient(45deg, #007bff, #00d4ff);
+    box-shadow: 0 0 12px #00d4ff;
+    transform: translateY(-3px);
+}
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: rgba(0, 180, 255, 0.1);
+    border: 1px solid #00d4ff;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.stat-card h2 {
+    color: #00d4ff;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    color: white;
+    font-size: 16px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #00d4ff;
+}
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>DEV SHOW</h1>
+    </header>
+
+    <main>
+
+        <h1>Explore Developer Projects</h1>
+
+        <p>
+            Discover innovative projects created by talented developers.
+        </p>
+        <div class="search-box">
+
+    <input
+        type="text"
+        id="projectSearch"
+        placeholder="🔍 Search developer projects..."
+    >
+
+
+</div>
+
+<div class="categories">
+
+    <button class="filter-btn active" data-filter="all">
+        All Projects
+    </button>
+
+    <button class="filter-btn" data-filter="web">
+        Web Development
+    </button>
+
+    <button class="filter-btn" data-filter="ai">
+        AI / ML
+    </button>
+
+    <button class="filter-btn" data-filter="python">
+        Python
+    </button>
+
+    <button class="filter-btn" data-filter="c">
+        C Programming
+    </button>
+
+</div>
+<button id="showFormBtn"
+class="submit-project-btn">
++Submit Your Project </button>
+<div id="projectForm" class="project-form">
+
+    <h2>Submit Your Project 🚀</h2>
+
+    <input type="text" id="projectName"
+        placeholder="Enter Project Name">
+
+    <textarea id="projectDescription"
+        placeholder="Enter Project Description"></textarea>
+
+    <select id="projectCategory">
+        <option value="">Select Category</option>
+        <option value="web">Web Development</option>
+        <option value="ai">AI / ML</option>
+        <option value="python">Python</option>
+        <option value="c">C Programming</option>
+    </select>
+
+    <input type="url" id="githubLink"
+        placeholder="Enter GitHub Repository Link">
+        <input type="text" id="projectTech"
+        placeholder="Technologies Used (HTML, CSS, JS, Python, etc.)">
+        <input type="url" id="liveDemo"
+        placeholder="Enter Live Demo Website Link">
+        <input type="text" id="developerName"
+        placeholder="Enter Developer Name">
+
+        <input type="url" id="developerGithub"
+        placeholder="Enter Developer GitHub Profile">
+
+
+    <button id="submitProjectBtn">
+        Submit Project
+    </button>
+
+</div>
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h2 id="totalProjects">0</h2>
+        <p>Total Projects</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="webProjects">0</h2>
+        <p>Web Projects</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="aiProjects">0</h2>
+        <p>AI / ML Projects</p>
+    </div>
+    <div class="stat-card">
+        <h2 id="pythonProjects">0</h2>
+        <p>Python Projects</p>
+    </div>
+    <div class="stat-card">
+        <h2 id="cProjects">0</h2>
+        <p>C Programming Projects</p>
+    </div>
+
+</div>
+<section class="project-container">
+
+    <div class="project-card" data-category="web">
+
+        <div class="project-image">🌐</div>
+
+        <h2>Personal Portfolio</h2>
+
+        <p>
+            A professional portfolio website to showcase
+            developer skills, projects and achievements.
+        </p>
+
+        <div class="project-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+        </div>
+
+        <h4>Developer: Bharath Reddy</h4>
+
+        <div class="project-links">
+            <a href="#" class="github">GitHub ↗</a>
+            <a href="#" class="demo">Live Demo ↗</a>
+        </div>
+
+    </div>
+
+
+    <div class="project-card" data-category="ai python">
+
+        <div class="project-image">🤖</div>
+
+        <h2>AI Chatbot</h2>
+
+        <p>
+            An intelligent chatbot that interacts
+            with users and answers their questions.
+        </p>
+
+        <div class="project-tags">
+            <span>Python</span>
+            <span>AI</span>
+            <span>ML</span>
+        </div>
+
+        <h4>Developer: Sample Developer</h4>
+
+        <div class="project-links">
+            <a href="#" class="github">GitHub ↗</a>
+            <a href="#" class="demo">Live Demo ↗</a>
+        </div>
+
+    </div>
+
+
+    <div class="project-card" data-category="c">
+
+        <div class="project-image">📱</div>
+
+        <h2>Student Management</h2>
+
+        <p>
+            A student management system for
+            maintaining academic records.
+        </p>
+
+        <div class="project-tags">
+            <span>C</span>
+            <span>Database</span>
+            <span>SQL</span>
+        </div>
+
+        <h4>Developer: Sample Developer</h4>
+
+        <div class="project-links">
+            <a href="#" class="github">GitHub ↗</a>
+            <a href="#" class="demo">Live Demo ↗</a>
+        </div>
+
+    </div>
+
+</section>
+<p id="noResults">
+    No Matching Projects found!
+</p>
+
+    </main>
+
+
+<script>
+
+const searchInput = document.getElementById("projectSearch");
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+const projectCards = document.querySelectorAll(".project-card");
+
+const noResults = document.getElementById("noResults");
+
+let selectedCategory = "all";
+
+
+function filterProjects() {
+
+    const searchValue = searchInput.value.toLowerCase();
+
+    let visibleCount = 0;
+
+    projectCards.forEach(card => {
+
+        const projectText = card.textContent.toLowerCase();
+
+        const categories = card.dataset.category.split(" ");
+
+        const matchesSearch = projectText.includes(searchValue);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            categories.includes(selectedCategory);
+
+        if (matchesSearch && matchesCategory) {
+
+            card.style.display = "block";
+
+            visibleCount++;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+
+// SEARCH FUNCTION
+
+searchInput.addEventListener("input", filterProjects);
+
+
+// CATEGORY FILTER
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.filter;
+
+        filterProjects();
+
+    });
+
+});
+// Open and close the project submission form
+
+const showFormBtn = document.getElementById("showFormBtn");
+const projectForm = document.getElementById("projectForm");
+
+showFormBtn.addEventListener("click", function() {
+
+    if (projectForm.style.display === "block") {
+        projectForm.style.display = "none";
+    } else {
+        projectForm.style.display = "block";
+    }
+
+});
+const submitBtn = document.getElementById("submitProjectBtn");
+
+submitBtn.addEventListener("click", function() {
+
+    const name = document.getElementById("projectName").value.trim();
+    const description = document.getElementById("projectDescription").value.trim();
+    const category = document.getElementById("projectCategory").value;
+    const github = document.getElementById("githubLink").value.trim();
+
+    const projectTech = document.getElementById("projectTech").value.trim();
+
+    const liveDemo = document.getElementById("liveDemo").value.trim();
+    const developerName = document.getElementById("developerName").value.trim();
+
+    const developerGithub = document.getElementById("developerGithub").value.trim();
+
+   if (
+    name === "" ||
+    description === "" ||
+    category === "" ||
+    github === "" ||
+    developerName === "" ||
+    developerGithub === ""
+) {
+    alert("Please fill all the fields!");
+    return;
+}
+
+    try {
+        const url = new URL(github);
+
+        if (url.protocol !== "https:" || url.hostname !== "github.com") {
+            alert("Please enter a valid GitHub repository link!");
+            return;
+        }
+    } catch {
+        alert("Please enter a valid GitHub repository link!");
+        return;
+    }
+    const project = {
+    name: name,
+    description: description,
+    category: category,
+    github: github,
+    projectTech:projectTech,
+    liveDemo:liveDemo,
+    developerName: developerName,
+    developerGithub: developerGithub
+};
+
+let savedProjects = JSON.parse(localStorage.getItem("devshowProjects")) || [];
+
+savedProjects.push(project);
+
+localStorage.setItem("devshowProjects", JSON.stringify(savedProjects));
+    const card = document.createElement("div");
+    
+    card.className = "project-card";
+    card.dataset.category = category;
+
+    const title = document.createElement("h2");
+    title.textContent = name;
+
+    const details = document.createElement("p");
+    details.textContent = description;
+
+    const link = document.createElement("a");
+    link.textContent = "GitHub ↗";
+    link.href = github;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+
+    const developer = document.createElement("p");
+    developer.textContent = "Developed by: " + developerName;
+
+    const profile = document.createElement("a");
+    profile.textContent = "Developer Profile ↗";
+    profile.href = developerGithub;
+    profile.target = "_blank";
+    profile.rel = "noopener noreferrer";
+
+    card.append(title, details, developer, profile, link);
+
+    document.querySelector(".project-container").appendChild(card);
+    updateProjectStats();
+
+    alert("Project added successfully!");
+
+    document.getElementById("projectName").value = "";
+    document.getElementById("projectDescription").value = "";
+    document.getElementById("projectCategory").value = "";
+    document.getElementById("githubLink").value = "";
+    document.getElementById("developerName").value = "";
+    document.getElementById("projectTech").value = "";
+    document.getElementById("liveDemo").value = "";
+    document.getElementById("developerGithub").value = "";
+
+});
+function loadSavedProjects() {
+    function updateProjectStats() {
+
+    const cards = document.querySelectorAll(
+        ".project-container .project-card"
+    );
+
+    const webCount = [...cards].filter(card =>
+        (card.dataset.category || "").split(/\s+/).includes("web")
+    ).length;
+
+    const aiCount = [...cards].filter(card =>
+        (card.dataset.category || "").split(/\s+/).includes("ai")
+    ).length;
+
+     const pythonCount = [...cards].filter(card =>
+        (card.dataset.category || "").split(/\s+/).includes("python")
+    ).length;
+     const cCount = [...cards].filter(card =>
+        (card.dataset.category || "").split(/\s+/).includes("c")
+    ).length;
+
+    document.getElementById("totalProjects").textContent = cards.length;
+
+    document.getElementById("webProjects").textContent = webCount;
+
+    document.getElementById("aiProjects").textContent = aiCount;
+
+     document.getElementById("pythonProjects").textContent = pythonCount;
+
+      document.getElementById("cProjects").textContent =cCount;
+
+    
+}
+
+updateProjectStats();
+
+    let savedProjects = JSON.parse(
+        localStorage.getItem("devshowProjects")
+    ) || [];
+
+    savedProjects.forEach(function(project,index) {
+
+        const card = document.createElement("div");
+        card.className = "project-card";
+        card.dataset.category = project.category;
+
+        const title = document.createElement("h2");
+        title.textContent = project.name;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const developer = document.createElement("p");
+        developer.textContent = "Developed by: " + project.developerName;
+
+        const github = document.createElement("a");
+        github.textContent = "GitHub ↗";
+        github.href = project.github;
+        github.target = "_blank";
+        github.rel = "noopener noreferrer";
+
+        const profile = document.createElement("a");
+        profile.textContent = "Developer Profile ↗";
+        profile.href = project.developerGithub;
+        profile.target = "_blank";
+        profile.rel = "noopener noreferrer";
+        const editBtn=document.createElement("button");
+        editBtn.textContent="Edit Project";
+        editBtn.className="edit-project-btn";
+        editBtn.addEventListener("click", function() {
+
+    const newName = prompt("Enter new project name:", project.name);
+    if (newName === null) return;
+
+    const newDescription = prompt(
+        "Enter new description:", project.description
+    );
+    if (newDescription === null) return;
+
+    const newCategory = prompt(
+        "Enter category (web, ai, python, c):", project.category
+    );
+    if (newCategory === null) return;
+
+    const newGithub = prompt("Enter GitHub link:", project.github);
+    if (newGithub === null) return;
+
+    if (!newName.trim() || !newDescription.trim()) {
+        alert("Name and description cannot be empty!");
+        return;
+    }
+
+    project.name = newName.trim();
+    project.description = newDescription.trim();
+    project.category = newCategory.trim().toLowerCase();
+    project.github = newGithub.trim();
+
+    savedProjects[index] = project;
+
+    localStorage.setItem(
+        "devshowProjects",
+        JSON.stringify(savedProjects)
+    );
+
+    title.textContent = project.name;
+    description.textContent = project.description;
+    card.dataset.category = project.category;
+    github.href = project.github;
+
+    alert("Project updated successfully!");
+
+});
+        const deleteBtn = document.createElement("button");
+
+        deleteBtn.textContent = "Delete Project";
+
+        deleteBtn.className = "delete-project-btn";
+        deleteBtn.addEventListener("click", function() {
+
+    const confirmDelete = confirm("Are you sure you want to delete this project?");
+
+    if (confirmDelete) {
+
+        let projects = JSON.parse(
+            localStorage.getItem("devshowProjects")
+        ) || [];
+
+        projects.splice(index, 1);
+
+        localStorage.setItem(
+            "devshowProjects",
+            JSON.stringify(projects)
+        );
+
+        card.remove();
+        updateProjectStats();
+
+        alert("Project deleted successfully!");
+    }
+
+});
+
+        const detailsBtn=document.createElement("button");
+        detailsBtn.textContent="View Details";
+        detailsBtn.className="details-btn";
+        detailsBtn.addEventListener("click",function(){
+            localStorage.setItem("selectedProject", JSON.stringify(project));
+            window.location.href="project-details.html";
+        });
+        card.append(title, description, developer, profile, github, editBtn, deleteBtn, detailsBtn);
+
+        document.querySelector(".project-container").appendChild(card);
+
+    });
+}
+
+loadSavedProjects();
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details|DEV SHOW</title>
+    <style>
+      body {
+    margin: 0;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #050b1e, #101b35, #001c38);
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+header h1 {
+    color: #00d4ff;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+#projectDetails {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid #00d4ff;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0,212,255,0.2);
+}
+
+#projectDetails h2 {
+    color: #00d4ff;
+    font-size: 32px;
+}
+
+#projectDetails p {
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+#projectDetails a {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-top: 15px;
+    background: linear-gradient(45deg, #007bff, #00d4ff);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+
+}
+#copyGithubBtn {
+    background: linear-gradient(135deg, #007bff, #00d4ff);
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#copyGithubBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00d4ff;
+}
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1>DEV SHOW</h1>
+        <a href="projects.html">Back to Projects</a>
+        <a href="index.html">Back to Home</a>
+    </header>
+    <main>
+        <h1>Project Details</h1>
+        <div id="projectDetails">
+        
+        </div>
+
+    </main>
+</body>
+<script>
+    const project=JSON.parse(localStorage.getItem("selectedProject"));
+    const container=document.getElementById("projectDetails");
+    if(project){
+        container.innerHTML=`
+            <h2>${project.name}</h2>
+            <p>${project.description}</p>
+            <h3>Developer Information</h3>
+            <p>Category: ${project.category}</p> 
+            <p>Technologies:${project.projectTech ||" Not specified"}</p>
+            ${project.liveDemo ? `<a href="${project.liveDemo}" target="_blank">Live Demo</a><br>` : "" }
+            <a href="${project.Github}" target="_blank">GitHub Repository</a>
+            <br><br>
+            <button id="copyGithubBtn">Copy GitHub Link📝</button>
+            <a href="${project.developerGithub}" target="_blank">Developer GitHub Profile</a>
+        `;
+    }else{
+        container.textContent="No project details found!";
+    }
+    document.getElementById("copyGithubBtn").addEventListener("click",function(){
+        navigator.clipboard.writeText(project.github).then(() =>
+            alert('GitHub link copied to clipboard!'));
+        }); 
+    </script>
+
+</html>
